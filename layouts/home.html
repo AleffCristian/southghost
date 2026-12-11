@@ -1,118 +1,50 @@
 {{ define "main" }}
 
 {{/*
-  Home do SouthGhost.
-  - Destaque: o blog post mais recente, com a imagem de capa.
-  - Frase do site + posts marcados com "featured: true" (Para começar).
-  - Blog posts recentes.
-  - Filmes e Vídeos (último de cada).
+  Home do SouthGhost: a lista de blog posts (busca, filtros e posts por mês)
+  com três atalhos ao lado do título (abaixo dele no celular):
+  Filmes, Vídeos e Sobre.
 */}}
 
 {{ $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse }}
-{{ $destaque := index $posts 0 }}
-{{ $recentes := first 6 (after 1 $posts) }}
-{{ $paraComecar := where $posts "Params.featured" true }}
-
-{{ $filmes := hugo.Data.filmes | default slice }}
-{{ $ultimoFilme := false }}
-{{ with where $filmes "data_assistido" "!=" nil }}
-  {{ $ultimoFilme = index (sort . "data_assistido" "desc") 0 }}
-{{ end }}
-
-{{ $videos := hugo.Data.videos | default slice }}
-{{ $ultimoVideo := false }}
-{{ with $videos }}
-  {{ $ultimoVideo = index (sort . "publicado_em" "desc") 0 }}
-{{ end }}
 
 {{/* O menu do celular do Hextra depende deste contêiner. Sem ele, o botão de menu não funciona. */}}
 {{ partial "sidebar.html" (dict "context" . "disableSidebar" true "displayPlaceholder" false) }}
 
-<div class="sg-home">
+<div class="sg-lista sg-lista-home">
 
-  {{ with $destaque }}
-    {{ $capa := "" }}
-    {{ with .Params.images }}{{ if reflect.IsSlice . }}{{ $capa = index . 0 }}{{ else }}{{ $capa = . }}{{ end }}{{ end }}
-    <a class="sg-home-destaque{{ if not $capa }} sem-capa{{ end }}" href="{{ .RelPermalink }}">
-      {{ with $capa }}
-        {{ $img := partial "sg/imagem.html" (dict "src" . "larguras" (slice 480 800 1200)) }}
-        <span class="sg-home-destaque-capa">
-          <img src="{{ $img.src }}"{{ with $img.srcset }} srcset="{{ . }}" sizes="(max-width: 900px) 100vw, 55vw"{{ end }}{{ with $img.largura }} width="{{ . }}" height="{{ $img.altura }}"{{ end }} alt="" fetchpriority="high" decoding="async">
-        </span>
-      {{ end }}
-      <span class="sg-home-destaque-texto">
-        <span class="sg-meta">{{ partial "utils/format-date" .Date }}{{ with .ReadingTime }}, {{ . }} min de leitura{{ end }}</span>
-        <span class="sg-home-destaque-titulo">{{ .Title }}</span>
-        {{ with .Description }}<span class="sg-home-destaque-desc">{{ . }}</span>{{ end }}
-        <span class="sg-botao sg-botao-primario">Ler o post</span>
-      </span>
-    </a>
-  {{ end }}
-
-  <section class="sg-home-sobre" aria-label="Sobre o site">
-    <p class="sg-home-frase">O mundo já tem certezas demais. Aqui é espaço para quem ainda está tentando entender.</p>
-    <div class="sg-home-sobre-links">
-      <a href="{{ "sobre/" | relURL }}">Quem escreve aqui</a>
-      {{ with $paraComecar }}
-        <p class="sg-home-comecar">
-          <span>Para começar:</span>
-          {{ range $i, $p := . }}{{ if $i }}<span aria-hidden="true">,</span> {{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>{{ end }}
-        </p>
-      {{ end }}
+  <header class="sg-lista-header sg-home-header">
+    <div class="sg-home-titulo">
+      <h1>Blog posts</h1>
+      <p class="sg-meta">{{ len $posts }} posts, do mais recente ao mais antigo.</p>
     </div>
-  </section>
 
-  {{ with $recentes }}
-    <section class="sg-home-secao" aria-labelledby="sg-home-recentes">
-      <div class="sg-home-secao-topo">
-        <h2 id="sg-home-recentes">Blog posts recentes</h2>
-        <a class="sg-home-ver-todos" href="{{ "blog/" | relURL }}">Ver todos os blog posts</a>
-      </div>
-      <ul class="sg-home-posts">
-        {{ range . }}
-          <li>
-            <a class="sg-home-post" href="{{ .RelPermalink }}">
-              {{ partial "sg/post-miniatura.html" (dict "page" . "classe" "sg-home-post-img" "larguras" (slice 180 400 720) "recorte" "16x10") }}
-              <span class="sg-home-post-texto">
-                <span class="sg-meta">{{ partial "utils/format-date" .Date }}</span>
-                <span class="sg-home-post-titulo">{{ .Title }}</span>
-                {{ with .Description }}<span class="sg-home-post-desc">{{ . }}</span>{{ end }}
-              </span>
-            </a>
-          </li>
-        {{ end }}
-      </ul>
-      <a class="sg-botao sg-botao-bloco sg-so-celular" href="{{ "blog/" | relURL }}">Ver todos os blog posts</a>
-    </section>
-  {{ end }}
+    <nav class="sg-atalhos" aria-label="Outras seções">
+      <a class="sg-atalho" href="{{ "filmes/" | relURL }}">
+        <svg class="sg-atalho-icone" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+        <span class="sg-atalho-texto">
+          <span class="sg-atalho-titulo">Filmes</span>
+          <span class="sg-atalho-desc">Sem nada pra assistir? Indicações aqui.</span>
+        </span>
+      </a>
+      <a class="sg-atalho" href="{{ "videos/" | relURL }}">
+        <svg class="sg-atalho-icone" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>
+        <span class="sg-atalho-texto">
+          <span class="sg-atalho-titulo">Vídeos</span>
+          <span class="sg-atalho-desc">Os que valem guardar.</span>
+        </span>
+      </a>
+      <a class="sg-atalho" href="{{ "sobre/" | relURL }}">
+        <svg class="sg-atalho-icone" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/><circle cx="12" cy="8" r="4"/></svg>
+        <span class="sg-atalho-texto">
+          <span class="sg-atalho-titulo">Sobre</span>
+          <span class="sg-atalho-desc">Quem escreve aqui.</span>
+        </span>
+      </a>
+    </nav>
+  </header>
 
-  {{ if or $ultimoFilme $ultimoVideo }}
-    <section class="sg-home-secao" aria-labelledby="sg-home-tambem">
-      <h2 id="sg-home-tambem">Também por aqui</h2>
-      <div class="sg-home-midia">
-        {{ with $ultimoFilme }}
-          <a class="sg-home-midia-card" href="{{ "filmes/" | relURL }}">
-            {{ with .poster }}<img class="sg-home-poster" src="{{ . }}" alt="" width="600" height="900" loading="lazy" decoding="async">{{ end }}
-            <span class="sg-home-midia-texto">
-              <span class="sg-home-midia-titulo">Filmes</span>
-              <span class="sg-home-midia-desc">Alguns filmes são ótimos. Alguns existem. Alguns foram um erro.</span>
-              <span class="sg-meta">Último: {{ .titulo }}{{ with .nota }}, nota {{ replace (printf "%.1f" (float .)) ".0" "" | replaceRE "\\." "," }}{{ end }}</span>
-            </span>
-          </a>
-        {{ end }}
-        {{ with $ultimoVideo }}
-          <a class="sg-home-midia-card" href="{{ "videos/" | relURL }}">
-            <img class="sg-home-thumb" src="https://i.ytimg.com/vi/{{ .video_id }}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy" decoding="async">
-            <span class="sg-home-midia-texto">
-              <span class="sg-home-midia-titulo">Vídeos</span>
-              <span class="sg-home-midia-desc">Uma seleção de vídeos que vale a pena guardar.</span>
-              <span class="sg-meta">Último: {{ .titulo }}</span>
-            </span>
-          </a>
-        {{ end }}
-      </div>
-    </section>
-  {{ end }}
+  {{ partial "sg/lista-posts.html" $posts }}
 
 </div>
 

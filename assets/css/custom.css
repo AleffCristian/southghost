@@ -200,273 +200,6 @@ body {
 }
 
 /* =========================================================
-   HOME (layouts/home.html)
-   ========================================================= */
-
-.sg-home {
-  width: min(1120px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 32px 0 96px;
-  color: var(--sg-text);
-}
-
-.sg-home-destaque {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 56px;
-  align-items: center;
-  color: var(--sg-text);
-  text-decoration: none;
-}
-
-.sg-home-destaque.sem-capa {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 760px;
-}
-
-.sg-home-destaque-capa {
-  display: block;
-  overflow: hidden;
-  border-radius: 4px;
-  background: var(--sg-bg-2);
-}
-
-.sg-home-destaque-capa img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 78vh;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.sg-home-destaque:hover .sg-home-destaque-capa img {
-  transform: scale(1.02);
-}
-
-.sg-home-destaque-texto {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-}
-
-.sg-home-destaque-titulo {
-  font-family: var(--sg-display);
-  font-size: clamp(3rem, 7vw, 5.75rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-
-.sg-home-destaque-desc {
-  max-width: 34ch;
-  font-size: 1.2rem;
-  line-height: 1.55;
-  color: var(--sg-text-2);
-}
-
-.sg-home-destaque .sg-botao-primario {
-  min-height: 50px;
-  padding: 0 24px;
-  border-radius: 999px;
-  font-size: 1rem;
-}
-
-.sg-home-sobre {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 48px;
-  margin-top: 88px;
-  padding: 40px 0;
-  border-top: 1px solid var(--sg-border);
-  border-bottom: 1px solid var(--sg-border);
-}
-
-.sg-home-frase {
-  margin: 0;
-  max-width: 22ch;
-  font-family: var(--sg-display);
-  font-size: clamp(1.9rem, 4.2vw, 3rem);
-  font-style: italic;
-  font-weight: 500;
-  line-height: 1.1;
-  text-wrap: balance;
-}
-
-.sg-home-sobre-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  max-width: 340px;
-  text-align: right;
-}
-
-.sg-home-sobre-links > a,
-.sg-home-comecar a {
-  color: var(--sg-accent);
-  text-underline-offset: 4px;
-}
-
-.sg-home-sobre-links > a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-}
-
-.sg-home-comecar {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--sg-meta);
-}
-
-.sg-home-comecar > span:first-child {
-  margin-right: 4px;
-}
-
-.sg-home-secao {
-  margin-top: 80px;
-}
-
-.sg-home-secao h2 {
-  margin: 0 0 24px;
-  font-family: var(--sg-display);
-  font-size: clamp(2.1rem, 4vw, 2.75rem);
-  font-weight: 600;
-  line-height: 1;
-}
-
-.sg-home-secao-topo {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.sg-home-ver-todos {
-  color: var(--sg-accent);
-  text-underline-offset: 4px;
-}
-
-.sg-home-posts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px 36px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sg-home-post {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  color: var(--sg-text);
-  text-decoration: none;
-}
-
-.sg-home-post-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  border-radius: 4px;
-  object-fit: cover;
-}
-
-.sg-home-post-img.sg-inicial {
-  font-size: 7rem;
-}
-
-.sg-home-post-texto {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.sg-home-post-titulo {
-  font-family: var(--sg-display);
-  font-size: 1.85rem;
-  font-weight: 600;
-  line-height: 1.05;
-  text-wrap: balance;
-}
-
-.sg-home-post:hover .sg-home-post-titulo {
-  color: var(--sg-accent);
-}
-
-.sg-home-post-desc {
-  font-size: 1rem;
-  line-height: 1.55;
-  color: var(--sg-text-2);
-}
-
-.sg-home-midia {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.sg-home-midia-card {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 20px;
-  border-radius: 12px;
-  background: var(--sg-bg-2);
-  color: var(--sg-text);
-  text-decoration: none;
-}
-
-.sg-home-midia-card:hover {
-  outline: 1px solid var(--sg-border);
-}
-
-.sg-home-poster {
-  width: 110px;
-  height: 165px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  object-fit: cover;
-  background: var(--sg-surface-3);
-}
-
-.sg-home-thumb {
-  width: 200px;
-  height: 113px;
-  flex-shrink: 0;
-  border-radius: 6px;
-  object-fit: cover;
-  background: var(--sg-surface-3);
-}
-
-.sg-home-midia-texto {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-
-.sg-home-midia-titulo {
-  font-family: var(--sg-display);
-  font-size: 2rem;
-  font-weight: 600;
-  line-height: 1;
-}
-
-.sg-home-midia-desc {
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--sg-text-2);
-}
-
-/* =========================================================
    LISTA DE BLOG POSTS (layouts/blog/list.html)
    ========================================================= */
 
@@ -593,6 +326,7 @@ body {
 }
 
 .sg-lista-post-titulo {
+  text-wrap: balance;
   font-family: var(--sg-display);
   font-size: 1.6rem;
   font-weight: 600;
@@ -906,161 +640,177 @@ body {
   }
 }
 
-/* ---------- Home, lista e post no celular ---------- */
+/* ---------- Home: título "Blog posts" com atalhos (layouts/home.html) ---------- */
 
-@media (max-width: 900px) {
-  .sg-home-destaque {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+/* Desktop: título à esquerda, os três atalhos à direita; o contador fica embaixo do título */
+.sg-home-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  gap: 8px 24px;
+}
+
+.sg-home-titulo {
+  display: contents;
+}
+
+.sg-home-titulo h1 {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.sg-home-titulo .sg-meta {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.sg-atalhos {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 152px));
+  gap: 10px;
+}
+
+.sg-atalho {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: 4px 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--sg-border);
+  border-radius: 10px;
+  background: var(--sg-bg-2);
+  color: var(--sg-text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sg-atalho,
+.sg-chip {
+  touch-action: manipulation;
+}
+
+.sg-chip span {
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-atalho:hover {
+  border-color: var(--sg-accent);
+  background: var(--sg-accent-soft);
+}
+
+.sg-atalho:focus-visible {
+  outline: 2px solid var(--sg-accent);
+  outline-offset: 2px;
+}
+
+.sg-atalho-icone {
+  flex-shrink: 0;
+  color: var(--sg-accent);
+}
+
+.sg-atalho-texto {
+  display: contents;
+}
+
+.sg-atalho-titulo {
+  font-family: var(--sg-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.sg-atalho-desc {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--sg-meta);
+  text-wrap: pretty;
+}
+
+/* Celular e tablet: atalhos abaixo do título. Filmes ocupa a linha inteira
+   (com o convite), Vídeos e Sobre dividem a de baixo. */
+@media (max-width: 860px) {
+  .sg-home-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
   }
 
-  .sg-home-posts {
+  .sg-atalhos {
+    order: 3;
+    justify-self: stretch;
+    margin-top: 16px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sg-home-midia {
-    grid-template-columns: minmax(0, 1fr);
+  .sg-atalho {
+    gap: 2px 12px;
+    padding: 12px 14px;
+  }
+
+  .sg-atalho-icone {
+    grid-row: span 2;
+  }
+
+  .sg-atalho-desc {
+    grid-column: 2;
+  }
+
+  .sg-atalho:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .sg-atalho:not(:first-child) .sg-atalho-desc {
+    display: none;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-atalho {
+    transition: none;
+  }
+}
+
+/* ---------- Home, lista e post no celular ---------- */
 
 @media (max-width: 640px) {
   .sg-so-celular {
     display: flex !important;
   }
 
-  .sg-home {
-    width: 100%;
-    padding-top: 0;
-  }
 
-  .sg-home > * {
-    margin-left: 20px;
-    margin-right: 20px;
-  }
 
-  .sg-home > .sg-home-destaque {
-    margin: 0;
-  }
 
-  .sg-home-destaque-capa {
-    border-radius: 0;
-  }
 
-  .sg-home-destaque-capa img {
-    max-height: 62vh;
-  }
 
-  .sg-home-destaque-texto {
-    gap: 14px;
-    padding: 0 20px;
-  }
 
-  .sg-home-destaque-titulo {
-    font-size: 3.25rem;
-  }
 
-  .sg-home-destaque-desc {
-    font-size: 1.1rem;
-  }
 
-  .sg-home-sobre {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    margin-top: 56px;
-    padding: 28px 0;
-  }
 
-  .sg-home-sobre-links {
-    align-items: flex-start;
-    text-align: left;
-  }
 
-  .sg-home-secao {
-    margin-top: 48px;
-  }
 
-  .sg-home-secao h2 {
-    margin-bottom: 8px;
-  }
 
-  .sg-home-ver-todos {
-    display: none;
-  }
 
-  .sg-home-posts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
 
-  .sg-home-posts li {
-    border-bottom: 1px solid var(--sg-border-soft);
-  }
 
-  .sg-home-post {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 0;
-  }
 
-  .sg-home-post-img {
-    width: 88px;
-    height: 88px;
-    flex-shrink: 0;
-    aspect-ratio: 1;
-    border-radius: 6px;
-  }
 
-  .sg-home-post-img.sg-inicial {
-    font-size: 3rem;
-  }
 
-  .sg-home-post-texto {
-    gap: 4px;
-    min-width: 0;
-  }
 
-  .sg-home-post-texto .sg-meta {
-    order: 2;
-    font-size: 0.8rem;
-  }
 
-  .sg-home-post-titulo {
-    font-size: 1.45rem;
-  }
 
-  .sg-home-post-desc {
-    display: none;
-  }
 
-  .sg-home-posts + .sg-botao {
-    margin-top: 20px;
-    border-radius: 999px;
-  }
 
-  .sg-home-midia-card {
-    gap: 16px;
-    padding: 14px;
-  }
 
-  .sg-home-poster {
-    width: 72px;
-    height: 108px;
-  }
 
-  .sg-home-thumb {
-    width: 136px;
-    height: 77px;
-  }
 
-  .sg-home-midia-titulo {
-    font-size: 1.6rem;
-  }
 
-  .sg-home-midia-desc {
-    display: none;
-  }
 
   .sg-lista {
     width: calc(100% - 40px);
@@ -1136,16 +886,6 @@ body {
 
   .sg-post-nav-titulo {
     font-size: 1.15rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sg-home-destaque-capa img {
-    transition: none;
-  }
-
-  .sg-home-destaque:hover .sg-home-destaque-capa img {
-    transform: none;
   }
 }
 
