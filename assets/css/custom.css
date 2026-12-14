@@ -1662,3 +1662,130 @@ body {
     height: 60px;
   }
 }
+
+/* =========================================================
+   Post que escurece: blocos .sg-trevas-0 a .sg-trevas-10.
+   Cada bloco troca as cores do texto e do fundo; no tema
+   claro vai do papel ao preto, no escuro do betume ao preto.
+   Usado em "Não sou um robô".
+   ========================================================= */
+
+.sg-trevas {
+  --sg-trevas-fundo: var(--sg-bg);
+  margin: 0 -28px;
+  padding: 1px 28px 2.2rem;
+  background: var(--sg-trevas-fundo);
+  color: var(--sg-text);
+  transition: background-color .4s;
+}
+
+.sg-trevas > :first-child { margin-top: 1.6rem; }
+.sg-trevas strong { color: inherit; }
+
+.sg-trevas-1 { --sg-trevas-fundo: #ECE3D2; }
+.sg-trevas-2 { --sg-trevas-fundo: #E4D7C0; }
+.sg-trevas-3 { --sg-trevas-fundo: #D9C7A8; --sg-meta: #5A4E3E; }
+
+.sg-trevas-4, .sg-trevas-5, .sg-trevas-6, .sg-trevas-7,
+.sg-trevas-8, .sg-trevas-9, .sg-trevas-10 {
+  --sg-text: #EDE6D8;
+  --sg-meta: #B3A893;
+  --sg-accent: #D9A24A;
+}
+
+.sg-trevas-4 { --sg-trevas-fundo: #3B3028; }
+.sg-trevas-5 { --sg-trevas-fundo: #2D251F; }
+.sg-trevas-6 { --sg-trevas-fundo: #221C17; }
+.sg-trevas-7 { --sg-trevas-fundo: #191512; }
+.sg-trevas-8 { --sg-trevas-fundo: #120F0D; }
+.sg-trevas-9 { --sg-trevas-fundo: #0A0908; }
+.sg-trevas-10 { --sg-trevas-fundo: #000; padding-bottom: 3rem; }
+
+.dark .sg-trevas-0 { --sg-trevas-fundo: #221D16; }
+.dark .sg-trevas-1 { --sg-trevas-fundo: #201B15; }
+.dark .sg-trevas-2 { --sg-trevas-fundo: #1D1813; }
+.dark .sg-trevas-3 { --sg-trevas-fundo: #1A1611; --sg-meta: #B3A893; }
+.dark .sg-trevas-4 { --sg-trevas-fundo: #17130F; }
+.dark .sg-trevas-5 { --sg-trevas-fundo: #13100D; }
+.dark .sg-trevas-6 { --sg-trevas-fundo: #100D0B; }
+.dark .sg-trevas-7 { --sg-trevas-fundo: #0C0A08; }
+.dark .sg-trevas-8 { --sg-trevas-fundo: #080706; }
+.dark .sg-trevas-9 { --sg-trevas-fundo: #040303; }
+
+/* A caixinha "Não sou um robô" do fim */
+.sg-captcha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 320px;
+  margin: 2rem auto 1.2rem;
+  padding: 14px 16px;
+  background: #F9F9F9;
+  color: #222;
+  border: 1px solid #D3D3D3;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+  font: 15px/1.2 Roboto, Arial, sans-serif;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sg-captcha:focus-visible { outline: 3px solid var(--sg-accent); outline-offset: 3px; }
+
+.sg-captcha small {
+  margin-left: auto;
+  font-size: 10px;
+  line-height: 1.3;
+  color: #777;
+  text-align: center;
+}
+
+.sg-captcha-caixa {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: #FFF;
+  border: 2px solid #C1C1C1;
+  border-radius: 3px;
+  transition: border-color .2s;
+}
+
+.sg-captcha-caixa::after {
+  content: "";
+  width: 8px;
+  height: 15px;
+  margin-top: -4px;
+  border: solid #1E8E3E;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform .2s;
+}
+
+.sg-captcha[aria-checked="true"] .sg-captcha-caixa { border-color: transparent; }
+.sg-captcha[aria-checked="true"] .sg-captcha-caixa::after { transform: rotate(45deg) scale(1); }
+
+.sg-post-conteudo .sg-captcha-resposta {
+  text-align: center;
+  font-style: italic;
+  opacity: 0;
+  transition: opacity .6s;
+}
+
+.sg-post-conteudo .sg-captcha-final {
+  font-family: var(--sg-display);
+  font-size: 1.6rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.sg-captcha-resposta.sg-visivel { opacity: 1; }
+
+@media (max-width: 640px) {
+  .sg-trevas { margin: 0 -20px; padding: 1px 20px 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-trevas, .sg-captcha-resposta, .sg-captcha-caixa, .sg-captcha-caixa::after { transition: none; }
+}
