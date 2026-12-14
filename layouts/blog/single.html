@@ -27,7 +27,26 @@
   {{ end }}
 {{ end }}
 
-{{ $relacionados := first 3 (where (site.RegularPages.Related .) "Section" "blog") }}
+{{/* "Você pode gostar": até 3 posts. Primeiro os de assuntos parecidos;
+     se faltar, completa com os mais recentes. Não repete o post atual
+     nem o anterior/próximo, que já aparecem logo abaixo. */}}
+{{ $excluir := slice .RelPermalink }}
+{{ with $anterior }}{{ $excluir = $excluir | append .RelPermalink }}{{ end }}
+{{ with $proximo }}{{ $excluir = $excluir | append .RelPermalink }}{{ end }}
+{{ $sugestoes := slice }}
+{{ range (where (site.RegularPages.Related .) "Section" "blog") }}
+  {{ if and (lt (len $sugestoes) 3) (not (in $excluir .RelPermalink)) }}
+    {{ $sugestoes = $sugestoes | append . }}
+    {{ $excluir = $excluir | append .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ range $posts.Reverse }}
+  {{ if and (lt (len $sugestoes) 3) (not (in $excluir .RelPermalink)) }}
+    {{ $sugestoes = $sugestoes | append . }}
+    {{ $excluir = $excluir | append .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ $outros := sub (len $posts) 1 }}
 
 <div class="sg-progresso" aria-hidden="true"><div class="sg-progresso-barra"></div></div>
 
@@ -45,7 +64,15 @@
       {{ end }}
 
       <header class="sg-post-header">
-        {{ partial "sg/voltar-home.html" . }}
+        <div class="sg-post-topo">
+          {{ partial "sg/voltar-home.html" . }}
+          {{ if and $sugestoes (gt $outros 0) }}
+            <a class="sg-post-outros" href="#sg-voce-pode-gostar">
+              {{ if eq $outros 1 }}Mais 1 post no blog{{ else }}Mais {{ $outros }} posts no blog{{ end }}
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+          {{ end }}
+        </div>
         {{ with .Params.tags }}
           <p class="sg-post-assuntos">
             {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ printf "tags/%s/" ($t | urlize) | relLangURL }}">{{ $t }}</a>{{ end }}
@@ -84,6 +111,25 @@
         </button>
       </section>
 
+      {{ with $sugestoes }}
+        <section class="sg-post-relacionados" aria-labelledby="sg-voce-pode-gostar">
+          <h2 id="sg-voce-pode-gostar">Você pode gostar</h2>
+          <ul>
+            {{ range . }}
+              <li>
+                <a class="sg-lista-post" href="{{ .RelPermalink }}">
+                  {{ partial "sg/post-miniatura.html" (dict "page" . "classe" "sg-lista-post-img" "larguras" (slice 160) "recorte" "1x1") }}
+                  <span class="sg-lista-post-texto">
+                    <span class="sg-lista-post-titulo">{{ .Title }}</span>
+                    <span class="sg-meta">{{ partial "utils/format-date" .Date }}</span>
+                  </span>
+                </a>
+              </li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+
       {{ if or $anterior $proximo }}
         <nav class="sg-post-navegacao" aria-label="Outros posts">
           {{ with $anterior }}
@@ -99,26 +145,6 @@
             </a>
           {{ end }}
         </nav>
-      {{ end }}
-
-      {{ with $relacionados }}
-        <section class="sg-post-relacionados" aria-labelledby="sg-leia-tambem">
-          <h2 id="sg-leia-tambem">Leia também</h2>
-          <p class="sg-meta">Escolhidos pelos assuntos deste post.</p>
-          <ul>
-            {{ range . }}
-              <li>
-                <a class="sg-lista-post" href="{{ .RelPermalink }}">
-                  {{ partial "sg/post-miniatura.html" (dict "page" . "classe" "sg-lista-post-img" "larguras" (slice 160) "recorte" "1x1") }}
-                  <span class="sg-lista-post-texto">
-                    <span class="sg-lista-post-titulo">{{ .Title }}</span>
-                    <span class="sg-meta">{{ partial "utils/format-date" .Date }}</span>
-                  </span>
-                </a>
-              </li>
-            {{ end }}
-          </ul>
-        </section>
       {{ end }}
 
       {{- partial "components/comments.html" . -}}

@@ -185,6 +185,50 @@ body {
   border-color: var(--sg-accent);
 }
 
+/* Topo do post: "Voltar ao início" e, discreto à direita, o aviso de que há outros posts */
+
+.sg-post-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 4px 0 16px;
+}
+
+.sg-post-topo .sg-back {
+  margin: 0;
+}
+
+.sg-post-outros {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--sg-meta);
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.sg-post-outros:hover,
+.sg-post-outros:focus-visible {
+  color: var(--sg-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sg-post-outros:focus-visible {
+  outline: 2px solid var(--sg-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+#sg-voce-pode-gostar {
+  scroll-margin-top: calc(var(--navbar-height, 64px) + 16px);
+  text-wrap: balance;
+}
+
 /* Miniatura sem imagem: a inicial do título */
 
 .sg-inicial {
