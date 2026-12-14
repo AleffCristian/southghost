@@ -29,3 +29,11 @@
 </style>
 <meta name="theme-color" content="#F2ECE1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)">
+{{- /*
+  Contagem de visitas: GoatCounter (painel em https://southghost.goatcounter.com).
+  Sem cookies e sem guardar IP. Só entra no build de produção (deploy do GitHub Pages),
+  para o `hugo server` local não contar visita.
+*/ -}}
+{{- if hugo.IsProduction }}
+<script data-goatcounter="https://southghost.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{{- end }}
